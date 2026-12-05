@@ -149,6 +149,11 @@ public class ArjunService extends Service implements RecognitionListener {
             speak("ठीक है, कॉल नहीं किया");
             return;
         }
+                if (q.contains("चार्ट") || q.contains("chart")) {
+            String key = getSharedPreferences("arjun", MODE_PRIVATE).getString("key", "");
+            GrowwReader.analyze(key, reply -> { if (running) speak(reply); });
+            return;
+                }
         if (q.matches(".*(कॉल|काल|फोन करो|फ़ोन करो|फोन लगाओ|फ़ोन लगाओ|call).*")) {
             String who = q.replaceAll("कॉल|काल|फोन|फ़ोन|call|करो|कर दो|करें|लगाओ|लगा दो", " ")
                 .replaceAll("(^| )(को|पर|एक)(?= |$)", " ").replaceAll("\\s+", " ").trim();
